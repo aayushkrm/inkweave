@@ -49,12 +49,13 @@ def configure(choice,exclude=None):
     for k,data in native['pairrows'].items():
         v=[x for row,x in data if row!=exclude]
         if v:measured[k]=statistics.median(v)
-def load(font_path,context=None,style='B'):
-    global glyphs,cmap,native,joinable,em
+def load(font_path,context=None,style='B',title_spans=()):
+    global glyphs,cmap,native,joinable,em,replay_titles
     font=TTFont(font_path)
     glyphs=font.getGlyphSet()
     cmap=font.getBestCmap()
     em=font['head'].unitsPerEm
+    replay_titles=set(title_spans)
     glyph.cache_clear()
     native=context or {'glyphs':{},'pairrows':{}}
     joinable=set(native.get('joinable',[]))
@@ -99,7 +100,7 @@ def compose(text,ident,size,width,height_above,height_below,color='#242c44'):
             x+=word_gap*spacing.uniform(.85,1.18); previous=None; last=''; source_row=None;pos=0
             flow=rng.uniform(-.052,.052);width_drive=rng.uniform(.94,1.06);continue
         if ord(c) not in cmap:raise ValueError(f'Missing profile glyph {c!r}')
-        design=c
+        design={'ш':'Ш','т':'Т'}.get(c,c) if str(ident) in replay_titles else c
         options=[q for q in native['glyphs'].get(c,[]) if q['row']!=source_row and (heldout is None or q['row']!=heldout)]
         after=text[i+1:i+2].lower().strip()
         before=last.lower()

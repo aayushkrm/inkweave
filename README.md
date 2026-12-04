@@ -54,3 +54,16 @@ For a full alphabet, label isolated glyphs as one-letter words. Keep the
 connected examples in a separate context file for use with `--context`.
 Installing pulls Penpad from a pinned GitHub commit; Git is required for
 installation. Rendering after installation does not need the internet.
+
+## Reproduce the original v1 document
+
+```bash
+inkweave replay reproduction replay.pdf --stats replay-stats.json
+inkweave compare reproduction/reference.pdf replay.pdf
+```
+
+The repository contains the exact source, lettering fonts, contextual glyphs,
+layout measurements and original reference PDF in `reproduction/`. The tested
+replay matches all 10 pages' vector drawing lists and rasterized pixels and
+retains 110 equation rows. This is a visual and vector match, not a byte-for-byte
+comparison of PDF metadata. See [the full recipe](docs/RECIPE.md).

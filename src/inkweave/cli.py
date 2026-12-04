@@ -4,6 +4,7 @@ from . import __version__
 from .layout import render
 from .calibrate import calibrate, ink_map
 from .make_font import write_font
+from .replay import replay, compare_pdfs, span_metrics
 
 def main(argv=None):
     cli=argparse.ArgumentParser(prog='inkweave',description='Local rendering of Russian prose and LaTeX into handwritten-looking vector PDF')
@@ -23,6 +24,13 @@ def main(argv=None):
     m.add_argument('sheet',type=Path);m.add_argument('output',type=Path)
     b=sub.add_parser('build-font',help='write a local font from an annotated glyph profile')
     b.add_argument('context',type=Path);b.add_argument('output',type=Path)
+    x=sub.add_parser('replay',help='render a frozen layout bundle')
+    x.add_argument('bundle',type=Path);x.add_argument('output',type=Path)
+    x.add_argument('--stats',type=Path)
+    v=sub.add_parser('compare',help='compare the vector drawings and page pixels of two PDFs')
+    v.add_argument('reference',type=Path);v.add_argument('candidate',type=Path)
+    sm=sub.add_parser('span-metrics',help='measure a JSON pen span for a replay manifest')
+    sm.add_argument('span',type=Path);sm.add_argument('output',type=Path)
     a=cli.parse_args(argv)
     def read(path):return json.loads(path.read_text(encoding='utf-8'))
     def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -37,6 +45,15 @@ def main(argv=None):
             if a.stats:write(a.stats,stats)
         elif a.command=='calibrate':write(a.output,calibrate(a.sheet,read(a.annotations)))
         elif a.command=='build-font':write_font(read(a.context),a.output)
+        elif a.command=='replay':
+            result=replay(a.bundle,a.output)
+            if a.stats:write(a.stats,result)
+            else:print(json.dumps(result))
+        elif a.command=='compare':
+            result=compare_pdfs(a.reference,a.candidate)
+            print(json.dumps(result))
+            if not result['identical']:cli.exit(1)
+        elif a.command=='span-metrics':write(a.output,span_metrics(read(a.span)))
         else:write(a.output,list(ink_map(a.sheet)))
     except (OSError,ValueError,TypeError,KeyError) as e:
         cli.exit(2,f'inkweave: {e}\n')
