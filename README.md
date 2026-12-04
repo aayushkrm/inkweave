@@ -42,7 +42,7 @@ The algorithm derives normalized outlines and signed neighboring gaps; it does n
 
 ## Inputs and limits
 
-Use UTF-8 text, one Markdown paragraph or heading per line, `$` for inline math, `$$` or `\[ ... \]` for display math, and `---` for a page break. Supports a simple LaTeX `aligned` environment; this is not a full TeX or Markdown engine. Render to review mathematical notation before sharing, especially unknown macros. Input profile fonts and contextual paths should be trusted local files. Fonts and calibration samples are not bundled in this repository; the demonstration uses Bad Script from the Penpad installation.
+Use UTF-8 text, one Markdown paragraph or heading per line, `$` for inline math, `$$` or `\[ ... \]` for display math, and `---` for a page break. Supports a simple LaTeX `aligned` environment; this is not a full TeX or Markdown engine. Render to review mathematical notation before sharing, especially unknown macros. Input profile fonts and contextual paths should be trusted local files. The self-contained reproduction fixture is in `reproduction/`. The general demo uses Bad Script from the Penpad installation, not the fixture's handwriting.
 
 ```bash
 python -m unittest discover -s tests -v
