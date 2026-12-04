@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkweave"
+version = "1.0.0"
+description = "Local vector handwriting renderer with contextual Cyrillic and separate LaTeX layout"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "penpad @ git+https://github.com/felipefrf/penpad.git@904d86627710732f1894566d56ba7cc0b90fe374",
+  "fonttools>=4.53,<5",
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "PyMuPDF>=1.24,<2",
+]
+
+[project.scripts]
+inkweave = "inkweave.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

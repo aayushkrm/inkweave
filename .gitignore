@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+profile/
+private/
+*.pdf
+*.otf
+*.ttf
+*.woff2
+*.npz

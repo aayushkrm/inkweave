@@ -1,0 +1,4 @@
+Inkweave uses Penpad (MIT, copyright 2026 Felipe Ribeiro) for math and notebook layout.
+https://github.com/felipefrf/penpad
+The demonstration uses Bad Script as distributed by Penpad. Read its font
+license in your Penpad installation. No font files are copied into this repository.
